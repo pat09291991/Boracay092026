@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boracay 2026 — Family Trip</title>
+<meta name="description" content="Family itinerary for Boracay, Sept 28 – Oct 1 2026">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F0F0F;
+    --paper:#FFFFFF;
+    --card:#FFFFFF;
+    --hero-bg:#0A0A0A;
+    --pink:#FF2D78;
+    --pink-deep:#B0004B;
+    --pink-pale:#FFE3ED;
+    --line: rgba(15,15,15,0.14);
+    --shadow: 0 10px 30px rgba(15,15,15,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    opacity:.75;
+  }
+
+  /* ---------- HERO / BOARDING PASS ---------- */
+  .hero-section{padding:48px 0 0;}
+  .ticket{
+    background:linear-gradient(135deg,#000000 0%, #1A0410 100%);
+    color:#EFF6F1;
+    border-radius:20px;
+    position:relative;
+    display:grid;
+    grid-template-columns: 1fr 220px;
+    overflow:hidden;
+    box-shadow: var(--shadow);
+  }
+  .ticket-main{
+    padding:40px 36px 34px;
+    position:relative;
+  }
+  .ticket-main .eyebrow{color:var(--pink);}
+  .ticket-title{
+    font-family:'Inter',sans-serif;
+    font-weight:800;
+    font-style:normal;
+    letter-spacing:-0.02em;
+    font-size:clamp(32px,5vw,52px);
+    line-height:1.05;
+    margin:10px 0 14px;
+  }
+  .ticket-sub{
+    font-size:15px;
+    max-width:440px;
+    opacity:.88;
+    line-height:1.55;
+    margin:0 0 26px;
+  }
+  .route-row{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:.04em;
+  }
+  .route-row .code{font-size:20px;font-weight:800;color:#fff;}
+  .route-line{
+    flex:1;
+    height:1px;
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 6px, transparent 6px 12px);
+    position:relative;
+  }
+  .route-line::after{
+    content:"✈";
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-60%);
+    font-size:13px;
+  }
+  .ticket-stub{
+    padding:34px 26px;
+    border-left:2px dashed rgba(255,45,120,.5);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    background:rgba(255,255,255,0.04);
+  }
+  .ticket-stub::before,.ticket-stub::after{
+    content:"";
+    position:absolute;
+    width:26px;height:26px;
+    background:var(--paper);
+    border-radius:50%;
+    right: 196px;
+  }
+  .ticket-stub::before{top:-13px;}
+  .ticket-stub::after{bottom:-13px;}
+  .stub-item{margin-bottom:18px;}
+  .stub-item .label{font-family:'Inter',sans-serif;font-weight:700;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;}
+  .stub-item .val{font-family:'Inter',sans-serif;font-weight:800;font-size:19px;margin-top:3px;letter-spacing:-0.01em;}
+  .barcode{
+    height:34px;
+    background:repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 5px, #fff 5px 6px, transparent 6px 11px, #fff 11px 14px, transparent 14px 17px);
+    opacity:.85;
+    border-radius:2px;
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{padding:64px 0;}
+  .section-head{margin-bottom:32px;}
+  .section-head .eyebrow{color:var(--pink);}
+  .section-head h2{
+    font-family:'Inter',sans-serif;
+    font-weight:800;
+    letter-spacing:-0.02em;
+    font-size:clamp(26px,3.6vw,36px);
+    margin:8px 0 0;
+  }
+
+  /* ---------- DAY TABS ---------- */
+  .day-tabs{
+    display:flex;
+    gap:10px;
+    margin-bottom:28px;
+    flex-wrap:wrap;
+  }
+  .day-tab{
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    padding:10px 18px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:var(--card);
+    color:var(--ink);
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .day-tab.active{
+    background:var(--pink);
+    color:#fff;
+    border-color:var(--pink);
+  }
+  .day-panel{display:none;}
+  .day-panel.active{display:block; animation:fadeUp .35s ease;}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .stop{
+    display:grid;
+    grid-template-columns: 92px 1fr;
+    gap:20px;
+    padding:18px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .stop:last-child{border-bottom:none;}
+  .stop-time{
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    font-size:12px;
+    color:var(--pink-deep);
+    padding-top:3px;
+  }
+  .stop-name{
+    font-family:'Inter',sans-serif;
+    font-size:19px;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    margin:0 0 4px;
+  }
+  .stop-blurb{margin:0;font-size:14.5px;line-height:1.5;opacity:.82;}
+
+  /* ---------- CARD GRIDS ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+  }
+  .card{
+    background:var(--card);
+    border-radius:16px;
+    padding:26px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--line);
+  }
+  .card h3{
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    font-size:20px;
+    margin:0 0 8px;
+  }
+  .card p{font-size:14.5px;line-height:1.55;opacity:.85;margin:0 0 14px;}
+  .tag-row{display:flex;gap:8px;flex-wrap:wrap;}
+  .tag{
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    font-size:11px;
+    padding:5px 10px;
+    background:var(--pink-pale);
+    color:var(--ink);
+    border-radius:999px;
+  }
+  .tag.coral{background:var(--pink); color:#fff;}
+
+  /* photos */
+  .photo{
+    display:block;
+    width:100%;
+    aspect-ratio:16/9;
+    object-fit:cover;
+    border-radius:10px;
+    margin-top:14px;
+  }
+  .link-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .review-link{
+    display:inline-flex;align-items:center;gap:4px;
+    font-family:'Inter',sans-serif;font-weight:700;
+    font-size:11.5px;letter-spacing:.01em;
+    color:var(--pink-deep);
+    text-decoration:none;
+    border-bottom:1.5px solid var(--pink-pale);
+    padding-bottom:1px;
+    margin-top:4px;
+  }
+  .review-link:hover{border-color:var(--pink);}
+  .review-link::after{content:"↗"; font-size:11px;}
+
+  /* ---------- SUNSET VS SUNRISE COMPARE ---------- */
+  .compare-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  .compare-card{
+    border-radius:18px;
+    padding:26px;
+    overflow:hidden;
+  }
+  .compare-card.dark{background:var(--ink); color:#fff;}
+  .compare-card.light{background:#fff; color:var(--ink); border:1px solid var(--line); box-shadow:var(--shadow);}
+  .compare-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px;}
+  .compare-head .when{font-family:'Inter',sans-serif; font-weight:900; font-size:26px; letter-spacing:-0.01em;}
+  .compare-head .tag-label{font-family:'Inter',sans-serif; font-weight:700; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--pink);}
+  .compare-card .photo{margin-top:0; margin-bottom:16px;}
+  .compare-stats{border-top:1px dashed rgba(128,128,128,.3); padding-top:14px; display:flex; flex-direction:column; gap:10px;}
+  .compare-stat{display:flex; gap:10px; font-size:13.5px; line-height:1.45;}
+  .compare-stat .k{font-family:'Inter',sans-serif; font-weight:700; min-width:78px; flex:none; opacity:.7; font-size:11.5px; letter-spacing:.03em; text-transform:uppercase; padding-top:2px;}
+  .compare-card.dark .compare-stat .k{color:var(--pink);}
+  .compare-card.light .compare-stat .k{color:var(--pink-deep);}
+  .compare-note{
+    margin-top:22px;
+    padding:18px 20px;
+    background:var(--pink-pale);
+    border-radius:12px;
+    font-size:14px;
+    line-height:1.55;
+  }
+  .compare-note strong{font-family:'Inter',sans-serif;}
+  @media (max-width:760px){
+    .compare-grid{grid-template-columns:1fr;}
+  }
+
+  /* eat cards */
+  .eat-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+  }
+  .eat-card{
+    background:var(--card);
+    border-radius:14px;
+    padding:20px;
+    border:1px solid var(--line);
+  }
+  .eat-card .name{font-family:'Inter',sans-serif;font-weight:700;letter-spacing:-0.01em;font-size:17px;margin:0 0 6px;}
+  .eat-card p{font-size:13.5px;line-height:1.5;opacity:.82;margin:0 0 10px;}
+
+  /* good to know / checklist */
+  .checklist{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+  }
+  .check-item{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    padding:16px 18px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+  }
+  .check-item .mark{
+    width:20px;height:20px;flex:none;
+    border-radius:50%;
+    border:1.5px solid var(--pink);
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;color:var(--pink);
+    margin-top:2px;
+  }
+  .check-item p{margin:0;font-size:14px;line-height:1.5;}
+  .check-item strong{display:block;font-family:'Inter',sans-serif;font-weight:700;font-size:15.5px;margin-bottom:2px;}
+
+  .wave-divider{
+    height:40px;
+    background: var(--paper);
+  }
+
+  footer{
+    padding:44px 0 60px;
+    text-align:center;
+  }
+  footer p{
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:.06em;
+    opacity:.6;
+  }
+
+  @media (max-width:760px){
+    .ticket{grid-template-columns:1fr;}
+    .ticket-stub{border-left:none; border-top:2px dashed rgba(255,45,120,.5);}
+    .ticket-stub::before,.ticket-stub::after{right:auto; left:24px;}
+    .grid, .eat-grid, .checklist{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="hero-section wrap">
+    <div class="ticket">
+      <div class="ticket-main">
+        <div class="eyebrow">Boarding · Family Party</div>
+        <h1 class="ticket-title">Boracay,<br>the whole crew is coming</h1>
+        <p class="ticket-sub">Four days, one toddler, zero rushing. Everything the family needs to know about what we're doing and where we're eating — scroll down for the day-by-day.</p>
+        <div class="route-row">
+          <span class="code">MNL</span>
+          <span class="route-line"></span>
+          <span class="code">MPH</span>
+        </div>
+      </div>
+      <div class="ticket-stub">
+        <div>
+          <div class="stub-item">
+            <div class="label">Arrive Boracay</div>
+            <div class="val">28 Sep, ~4PM</div>
+          </div>
+          <div class="stub-item">
+            <div class="label">Departs</div>
+            <div class="val">01 Oct 2026</div>
+          </div>
+          <div class="stub-item">
+            <div class="label">Special note</div>
+            <div class="val" style="font-size:15px;">Toddler on board 🧒</div>
+          </div>
+        </div>
+        <div class="barcode"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap" id="itinerary">
+    <div class="section-head">
+      <div class="eyebrow">Day by day</div>
+      <h2>The itinerary</h2>
+    </div>
+
+    <div class="day-tabs">
+      <button class="day-tab active" data-day="1">Day 1 · Sep 28</button>
+      <button class="day-tab" data-day="2">Day 2 · Sep 29</button>
+      <button class="day-tab" data-day="3">Day 3 · Sep 30</button>
+      <button class="day-tab" data-day="4">Day 4 · Oct 1</button>
+    </div>
+
+    <div class="day-panel active" id="day-1">
+      <div class="stop">
+        <div class="stop-time">~4:00pm</div>
+        <div><div class="stop-name">Arrival & hotel check-in</div><p class="stop-blurb">Already in Boracay by mid-afternoon — settle into the room first before anything else.</p></div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">5:30–6:30pm</div>
+        <div><div class="stop-name">Sunset paraw sailing</div><p class="stop-blurb">The easiest activity to slot in on a travel day — 30–45 min, no walking, book right at the beach. A gentle first "wow" moment for Kaida after the trip over.</p></div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">Evening</div>
+        <div><div class="stop-name">Welcome family dinner</div><p class="stop-blurb">Keep it easy and close by — everyone's tired from travel. See the food section below.</p></div>
+      </div>
+    </div>
+
+    <div class="day-panel" id="day-2">
+      <div class="stop">
+        <div class="stop-time">8:00–9:00am</div>
+        <div><div class="stop-name">Morning family photo session</div><p class="stop-blurb">Soft early light, cooler air, and everyone's still fresh — easier on Kaida than a late-afternoon shoot.</p></div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">9:30am–1pm</div>
+        <div><div class="stop-name">Island hopping or land tour</div><p class="stop-blurb">Today's big activity — pick whichever fits: island hopping (boat, Puka Beach, Crystal Cove) or the land tour (Mt. Luho, Puka Beach, Willy's Rock). See both below.</p></div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">Afternoon</div>
+        <div><div class="stop-name">Lunch + nap break</div><p class="stop-blurb">Back to the hotel to dodge peak heat and let the toddler rest after the morning's activity.</p></div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">Evening</div>
+        <div><div class="stop-name">Family dinner</div><p class="stop-blurb">Somewhere close to the hotel so no one's carrying a sleepy toddler far.</p></div>
+      </div>
+    </div>
+
+    <div class="day-panel" id="day-3">
+      <div class="stop">
+        <div class="stop-time">Morning</div>
+        <div><div class="stop-name">Spa time</div><p class="stop-blurb">Lava Ocean Spa has a kids' playroom (and even a child growth massage), so parents can actually relax while Kaida's looked after. Mandala Spa & Resort Villas is the island's highest-rated pick if you'd rather book separately.</p></div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">Midday</div>
+        <div><div class="stop-name">Lunch + nap break</div><p class="stop-blurb">Heat break and rest for Kaida before heading back out.</p></div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">Afternoon</div>
+        <div><div class="stop-name">Mt. Luho viewpoint</div><p class="stop-blurb">Boracay's only real "mountain" — a small hill at the island's highest point (~100m), with a viewing deck over the whole island. Entrance is about ₱120–150. Skip this if you already caught it during Tuesday's land tour.</p></div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">5:00–6:30pm</div>
+        <div><div class="stop-name">Cafe Uno Boracay</div><p class="stop-blurb">The rooftop, fully open-air cafe you were thinking of — no ceiling, just open sky and sunset views. Arrive by 4:30pm for a good table.</p></div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">Evening</div>
+        <div><div class="stop-name">Farewell dinner</div><p class="stop-blurb">Last full night — good one to make a bit special.</p></div>
+      </div>
+    </div>
+
+    <div class="day-panel" id="day-4">
+      <div class="stop">
+        <div class="stop-time">Early AM</div>
+        <div><div class="stop-name">Last beach morning</div><p class="stop-blurb">One more dip before the packing chaos begins.</p></div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">Late AM</div>
+        <div><div class="stop-name">Check-out & pack</div><p class="stop-blurb">Build in extra time — toddlers always make packing slower than planned.</p></div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">Afternoon</div>
+        <div><div class="stop-name">Departure transfer</div><p class="stop-blurb">Caticlan boat + van + flight home.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="things-to-do" style="background:transparent;">
+    <div class="section-head">
+      <div class="eyebrow">Already slotted into the days above</div>
+      <h2>Things we're doing</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Private island hopping</h3>
+        <p>4-hour private boat — Puka Beach, Crystal Cove, a snorkel stop, lunch included. Ask to trim it to 2–3 stops so nap time survives.</p>
+        <div class="tag-row"><span class="tag coral">Day 2</span><span class="tag">~₱6,900 total</span><span class="tag">Book a day ahead</span></div>
+        <img class="photo" src="https://img.youtube.com/vi/55iFVTZSduI/hqdefault.jpg" alt="Boracay island hopping tour">
+        <div class="link-row">
+          <a class="review-link" href="https://myboracayguide.com/boracay-activities/boracay-private-island-hopping/" target="_blank" rel="noopener">See reviews & photos</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Land tour (e-trike or van)</h3>
+        <p>More flexible than a boat — stop, feed, or bail anytime. Covers Mt. Luho viewpoint, Puka Beach, Willy's Rock.</p>
+        <div class="tag-row"><span class="tag coral">Day 2</span><span class="tag">Toddler-friendliest</span><span class="tag">Mt. Luho ~₱150</span></div>
+        <img class="photo" src="https://img.youtube.com/vi/EsMFa8F0b1c/hqdefault.jpg" alt="ATV riding to Mt. Luho, Boracay">
+        <div class="link-row">
+          <a class="review-link" href="https://www.tripadvisor.com/Attraction_Review-g294260-d338328-Reviews-or10-Mount_Luho-Boracay_Malay_Aklan_Province_Panay_Island_Visayas.html" target="_blank" rel="noopener">See reviews & photos</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Hire a family photographer</h3>
+        <p>Local photographers (Local Lens, SweetEscape, Angle Platform) do 1-hour sessions — morning light works just as well as golden hour, and it's easier on a toddler before nap time. Flag that a toddler's involved so they plan a shorter, movement-friendly shoot.</p>
+        <div class="tag-row"><span class="tag coral">Day 2</span><span class="tag">Morning session</span><span class="tag">Book ahead</span></div>
+        <div class="link-row">
+          <a class="review-link" href="https://locallens.com/destinations/boracay-philippines-photographer/" target="_blank" rel="noopener">See sample photos & reviews</a>
+          <a class="review-link" href="https://eightproductions.com/blog/boracay-photographer-family-vacation-photos/" target="_blank" rel="noopener">More sample work</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Sunset paraw sailing</h3>
+        <p>Traditional outrigger sailboat at sunset. Low-effort, good filler activity, no long walking involved.</p>
+        <div class="tag-row"><span class="tag coral">Day 1</span><span class="tag">30–45 min</span><span class="tag">Book at the beach</span></div>
+        <div class="link-row">
+          <a class="review-link" href="https://www.tripadvisor.com/Attractions-g294260-Activities-c42-Boracay_Malay_Aklan_Province_Panay_Island_Visayas.html" target="_blank" rel="noopener">See reviews & photos</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Spa time</h3>
+        <p>Lava Ocean Spa has a kids' playroom and a child growth massage option, so parents can actually get a treatment done while Kaida's looked after. Mandala Spa & Resort Villas is the island's highest-rated pick (4.6/5) if you'd rather book separately.</p>
+        <div class="tag-row"><span class="tag coral">Day 3</span><span class="tag">Kid-friendly option</span><span class="tag">Book ahead</span></div>
+        <div class="link-row">
+          <a class="review-link" href="https://happinessontheway.com/massage-and-spa-in-boracay/" target="_blank" rel="noopener">See reviews & photos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="compare">
+    <div class="section-head">
+      <div class="eyebrow">For the family photo session</div>
+      <h2>Sunset shoot vs. sunrise shoot</h2>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-card dark">
+        <div class="compare-head">
+          <div>
+            <div class="tag-label">Golden hour · PM</div>
+            <div class="when">5:30–6:30pm</div>
+          </div>
+        </div>
+        <img class="photo" src="https://img.youtube.com/vi/mmPtyjBfiBs/hqdefault.jpg" alt="Sunset at White Beach Boracay">
+        <div class="compare-stats">
+          <div class="compare-stat"><span class="k">Light</span><span>Vivid orange, pink, and purple — the classic Boracay postcard sky.</span></div>
+          <div class="compare-stat"><span class="k">Crowd</span><span>Busy. Most of White Beach turns out to watch — expect other people in the wider shots.</span></div>
+          <div class="compare-stat"><span class="k">Best spots</span><span>Station 1 & 3, Diniwid Beach, Willy's Rock, Puka Beach.</span></div>
+          <div class="compare-stat"><span class="k">Good for</span><span>Paraw sailboat silhouettes, romantic shots, a whole-family shot after a beach day.</span></div>
+        </div>
+      </div>
+      <div class="compare-card light">
+        <div class="compare-head">
+          <div>
+            <div class="tag-label">Golden hour · AM</div>
+            <div class="when">5:30–6:30am</div>
+          </div>
+        </div>
+        <img class="photo" src="https://img.youtube.com/vi/HLkPtjx2Rmo/hqdefault.jpg" alt="Sunrise at Boracay White Beach">
+        <div class="compare-stats">
+          <div class="compare-stat"><span class="k">Light</span><span>Softer reddish-pink and purple tones, cooler and quieter than sunset colors.</span></div>
+          <div class="compare-stat"><span class="k">Crowd</span><span>Near-empty. A private-feeling session — easy to get wide shots with no strangers in frame.</span></div>
+          <div class="compare-stat"><span class="k">Best spots</span><span>Station 1 White Beach, Bulabog Beach (faces east), Mt. Luho viewpoint.</span></div>
+          <div class="compare-stat"><span class="k">Good for</span><span>Calm-water shots, uncrowded family portraits, cooler temps that are kinder to a toddler.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="compare-note">
+      <strong>Our take:</strong> with a toddler who's probably up early anyway, sunrise might be the easier shoot — cooler air, calmer water, and no waiting around for a crowd of other tourists to clear out of the frame. Sunset wins on color drama, but it means competing with most of White Beach for the same shot.
+    </div>
+  </section>
+
+  <section class="wrap" id="eat">
+    <div class="section-head">
+      <div class="eyebrow">High chairs, not high stress</div>
+      <h2>Where we're eating</h2>
+    </div>
+    <img class="photo" src="https://img.youtube.com/vi/wI_D8kWOBiA/hqdefault.jpg" alt="Boracay family-friendly food guide">
+    <div class="eat-grid">
+      <div class="eat-card">
+        <div class="name">Sunny Side Cafe</div>
+        <img class="photo" src="https://img.youtube.com/vi/tcyLPcwFa_s/hqdefault.jpg" alt="Sunny Side Cafe Boracay food vlog">
+        <p>Calm, easy-going menu — the least stressful pick with a toddler.</p>
+        <a class="review-link" href="https://www.tripadvisor.com/Restaurant_Review-g294260-d27112490-Reviews-The_Sunny_Side_Cafe_Station_1-Boracay_Malay_Aklan_Province_Panay_Island_Visayas.html" target="_blank" rel="noopener">See photos & reviews</a>
+      </div>
+      <div class="eat-card">
+        <div class="name">D'Talipapa Seafood Market</div>
+        <img class="photo" src="https://img.youtube.com/vi/H5sL87Q6s3k/hqdefault.jpg" alt="D'Talipapa Boracay seafood food tour">
+        <p>Pick your seafood fresh, they cook it your way. Great for sharing as a big group.</p>
+        <a class="review-link" href="https://guidetothephilippines.ph/articles/what-to-experience/best-boracay-restaurants" target="_blank" rel="noopener">See photos & reviews</a>
+      </div>
+      <div class="eat-card">
+        <div class="name">SpiceBird</div>
+        <img class="photo" src="https://img.youtube.com/vi/lc6r1xorOPU/hqdefault.jpg" alt="Boracay budget eats food guide">
+        <p>Grilled mains, mild dishes, high chairs, short walk from the beach.</p>
+        <a class="review-link" href="https://guidetothephilippines.ph/articles/what-to-experience/best-boracay-restaurants" target="_blank" rel="noopener">See photos & reviews</a>
+      </div>
+      <div class="eat-card">
+        <div class="name">The Pig Out Bistro</div>
+        <img class="photo" src="https://img.youtube.com/vi/_T5hUlUdRUw/hqdefault.jpg" alt="Boracay 48-hour food crawl">
+        <p>Loved by families — small spot, so go early or expect a wait.</p>
+        <a class="review-link" href="https://wanderingwagars.com/boracay-activities-for-families/" target="_blank" rel="noopener">See photos & reviews</a>
+      </div>
+      <div class="eat-card">
+        <div class="name">Aria Cucina Italiana</div>
+        <img class="photo" src="https://img.youtube.com/vi/UbrJvH5LP-M/hqdefault.jpg" alt="Boracay restaurant and cafe guide">
+        <p>Pizza and pasta night — an easy sell for both toddlers and picky eaters.</p>
+        <a class="review-link" href="https://www.tripfactory.com/trip/best-places-for-family-dining-in-boracay-1738" target="_blank" rel="noopener">See photos & reviews</a>
+      </div>
+      <div class="eat-card">
+        <div class="name">Two Seasons (Station 2)</div>
+        <img class="photo" src="https://img.youtube.com/vi/A-_7IU8CBpU/hqdefault.jpg" alt="Best budget-friendly restaurants Boracay">
+        <p>Family-size pizzas, relaxed vibe — reserve ahead, it gets busy.</p>
+        <a class="review-link" href="https://joansfootprints.com/2024/03/16/ultimate-boracay-food-guide-where-to-eat-best-restaurants/" target="_blank" rel="noopener">See photos & reviews</a>
+      </div>
+      <div class="eat-card">
+        <div class="name">Cafe Uno Boracay <span class="tag coral" style="margin-left:6px;">New favorite</span></div>
+        <img class="photo" src="https://img.youtube.com/vi/wI_D8kWOBiA/hqdefault.jpg" alt="Cafe Uno Boracay rooftop sunset cafe">
+        <p>The island's newest top-rated sunset spot — rooftop seating, ocean views, no beach crowd. Arrive by 4:30pm for a good table.</p>
+        <a class="review-link" href="https://www.overheremanila.com/best-cafes-in-boracay/" target="_blank" rel="noopener">See photos & reviews</a>
+      </div>
+      <div class="eat-card">
+        <div class="name">Smooth Boracay Cafe & Lounge <span class="tag coral" style="margin-left:6px;">Newly reopened</span></div>
+        <img class="photo" src="https://img.youtube.com/vi/UbrJvH5LP-M/hqdefault.jpg" alt="Smooth Boracay Cafe and Lounge Station 1">
+        <p>Just reopened in Station 1 — glass-walled, plant-lined, live saxophone by day into a DJ set by sunset. Vegan options too.</p>
+        <a class="review-link" href="https://www.sankaoutdoor.com/blogs/storiesbysanka/keeping-up-with-boracay-energy" target="_blank" rel="noopener">See photos & reviews</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="notes">
+    <div class="section-head">
+      <div class="eyebrow">Before we go</div>
+      <h2>Good to know</h2>
+    </div>
+    <div class="checklist">
+      <div class="check-item"><div class="mark">✓</div><p><strong>Getting around</strong>E-tricycles (~₱100–150/trip) are roomier and easier than regular trikes with a toddler.</p></div>
+      <div class="check-item"><div class="mark">✓</div><p><strong>Pace it easy</strong>Pick one big activity, not two. Overpacking the schedule is what breaks a toddler's trip.</p></div>
+      <div class="check-item"><div class="mark">✓</div><p><strong>Sun protection</strong>Hat, rash guard, and shade tent for Kaida — mornings and late afternoons are the safest windows.</p></div>
+      <div class="check-item"><div class="mark">✓</div><p><strong>Book ahead</strong>Island hopping, photographer, and popular restaurants all fill up — reserve at least a day out.</p></div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <p>SEE YOU ON WHITE BEACH · 28 SEP – 01 OCT 2026</p>
+  </footer>
+
+<script>
+  const tabs = document.querySelectorAll('.day-tab');
+  const panels = document.querySelectorAll('.day-panel');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      panels.forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('day-'+tab.dataset.day).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
